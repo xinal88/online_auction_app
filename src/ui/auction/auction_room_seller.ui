@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AuctionRoomSeller</class>
+ <widget class="QMainWindow" name="AuctionRoomSeller">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Auction Room - Seller Dashboard</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+* {
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+}
+
+QMainWindow {
+    background-color: #ffffff;
+}
+
+QPushButton#backButton {
+    background-color: transparent;
+    border: none;
+    color: #757575;
+    font-size: 14px;
+    padding: 8px 0px;
+    text-align: left;
+}
+
+QPushButton#backButton:hover {
+    color: #000000;
+}
+
+QLabel#roomTitleLabel {
+    font-size: 28px;
+    font-weight: 600;
+    color: #000000;
+}
+
+QLabel#subtitleLabel {
+    font-size: 14px;
+    color: #757575;
+    font-weight: 400;
+}
+
+QWidget#statsContainer {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+QLabel#statLabel {
+    font-size: 12px;
+    color: #757575;
+    font-weight: 500;
+}
+
+QLabel#statValue {
+    font-size: 32px;
+    font-weight: 600;
+    color: #000000;
+}
+
+QLabel#queueLabel {
+    font-size: 18px;
+    font-weight: 600;
+    color: #000000;
+}
+
+QPushButton#privateButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton#privateButton:hover {
+    background-color: #2c2c2c;
+}
+
+QPushButton#startAuctionButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+QPushButton#startAuctionButton:hover {
+    background-color: #2c2c2c;
+}
+
+QPushButton#addItemButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton#addItemButton:hover {
+    background-color: #2c2c2c;
+}
+
+QListWidget {
+    background-color: #ffffff;
+    border: none;
+    outline: none;
+}
+
+QListWidget::item {
+    background-color: transparent;
+    border: none;
+    padding: 8px 0px;
+}
+
+QListWidget::item:selected {
+    background-color: transparent;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>24</number>
+    </property>
+    <property name="leftMargin">
+     <number>48</number>
+    </property>
+    <property name="topMargin">
+     <number>32</number>
+    </property>
+    <property name="rightMargin">
+     <number>48</number>
+    </property>
+    <property name="bottomMargin">
+     <number>32</number>
+    </property>
+    <item>
+     <widget class="QPushButton" name="backButton">
+      <property name="text">
+       <string>← Back to Rooms</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <item>
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="roomTitleLabel">
+          <property name="text">
+           <string>My Collectibles Auction</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="subtitleLabel">
+          <property name="text">
+           <string>Seller Dashboard</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="privateButton">
+        <property name="text">
+         <string>🔒 Private Room</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="startAuctionButton">
+        <property name="text">
+         <string>▶ Start Auction</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="statsLayout">
+      <property name="spacing">
+       <number>24</number>
+      </property>
+      <item>
+       <widget class="QWidget" name="totalItemsWidget" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget#totalItemsWidget {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="totalItemsLabelText">
+           <property name="styleSheet">
+            <string notr="true">font-size: 12px; color: #757575; font-weight: 500;</string>
+           </property>
+           <property name="text">
+            <string>Total Items</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="totalItemsLabel">
+           <property name="styleSheet">
+            <string notr="true">font-size: 32px; font-weight: 600; color: #000000;</string>
+           </property>
+           <property name="text">
+            <string>1</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="pendingItemsWidget" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget#pendingItemsWidget {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_3">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="pendingItemsLabelText">
+           <property name="styleSheet">
+            <string notr="true">font-size: 12px; color: #757575; font-weight: 500;</string>
+           </property>
+           <property name="text">
+            <string>Pending Items</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="pendingItemsLabel">
+           <property name="styleSheet">
+            <string notr="true">font-size: 32px; font-weight: 600; color: #000000;</string>
+           </property>
+           <property name="text">
+            <string>1</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="statusWidget" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget#statusWidget {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_4">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>20</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="statusLabelText">
+           <property name="styleSheet">
+            <string notr="true">font-size: 12px; color: #757575; font-weight: 500;</string>
+           </property>
+           <property name="text">
+            <string>Status</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="statusLabel">
+           <property name="styleSheet">
+            <string notr="true">font-size: 32px; font-weight: 600; color: #000000;</string>
+           </property>
+           <property name="text">
+            <string>Idle</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_3">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="queueLabel">
+        <property name="text">
+         <string>Auction Items Queue</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_3">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="addItemButton">
+        <property name="text">
+         <string>+ Add Item</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QListWidget" name="itemsListWidget">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

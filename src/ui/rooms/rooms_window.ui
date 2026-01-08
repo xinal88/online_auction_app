@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RoomsWindow</class>
+ <widget class="QMainWindow" name="RoomsWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>789</width>
+    <height>443</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Auction Application - My Rooms</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+* {
+    font-family: &quot;Inter&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+QMainWindow {
+    background-color: #ffffff;
+}
+
+QWidget#headerWidget {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+QLabel#appTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #000000;
+    padding: 16px 0px;
+}
+
+QPushButton#homeButton, QPushButton#roomsButton, QPushButton#accountButton {
+    background-color: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #666666;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 24px;
+}
+
+QPushButton#homeButton:hover, QPushButton#roomsButton:hover, QPushButton#accountButton:hover {
+    color: #000000;
+    background-color: #f5f5f5;
+}
+
+QPushButton#homeButton:checked, QPushButton#roomsButton:checked, QPushButton#accountButton:checked {
+    color: #000000;
+    border-bottom: 3px solid #000000;
+    font-weight: 600;
+}
+
+QPushButton#userButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QPushButton#userButton:hover {
+    background-color: #2c2c2c;
+}
+
+QLabel#titleLabel {
+    font-size: 32px;
+    font-weight: 500;
+    color: #000000;
+}
+
+QLabel#subtitleLabel {
+    font-size: 16px;
+    color: #666666;
+    font-weight: 400;
+}
+
+QPushButton#createRoomButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+QPushButton#createRoomButton:hover {
+    background-color: #333333;
+}
+
+/* Room Cards */
+QFrame#roomCard {
+    background-color: #ffffff;
+    border: 1px solid #d4d4d4;
+}
+
+QLabel#roomName {
+    font-size: 18px;
+    font-weight: 500;
+    color: #000000;
+}
+
+QLabel#roomStatus {
+    font-size: 14px;
+    color: #666666;
+}
+
+QLabel#roomBadge {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QLabel#roomInfo {
+    font-size: 14px;
+    color: #666666;
+}
+
+QPushButton#manageButton {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QPushButton#manageButton:hover {
+    background-color: #333333;
+}
+
+QScrollArea {
+    border: none;
+    background-color: #ffffff;
+}
+
+QScrollArea &gt; QWidget &gt; QWidget {
+    background-color: #ffffff;
+}
+
+QWidget#contentWidget {
+    background-color: #ffffff;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QWidget" name="contentWidget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <property name="leftMargin">
+        <number>48</number>
+       </property>
+       <property name="topMargin">
+        <number>32</number>
+       </property>
+       <property name="rightMargin">
+        <number>48</number>
+       </property>
+       <property name="bottomMargin">
+        <number>32</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="headerWidget" native="true">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>64</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>64</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>24</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>24</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="appTitle">
+            <property name="text">
+             <string>Auction Application</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="homeButton">
+            <property name="text">
+             <string>Home</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="roomsButton">
+            <property name="text">
+             <string>Rooms</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="accountButton">
+            <property name="text">
+             <string>Account</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout_3">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="titleLabel">
+             <property name="text">
+              <string>My Rooms</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="subtitleLabel">
+             <property name="text">
+              <string>Manage your auction rooms</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_3">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="createRoomButton">
+           <property name="text">
+            <string>+ Create Room</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Policy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>32</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QScrollArea" name="roomsScrollArea">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>693</width>
+            <height>188</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QWidget#scrollAreaWidgetContents {
+    background-color: #ffffff;
+}</string>
+          </property>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
